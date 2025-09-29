@@ -3,31 +3,157 @@
 Repositorio de una clase guiada sobre Model Context Protocol (MCP). Incluye cuadernos por capítulos, ejemplos prácticos y material de referencia para aprender a:
 
 - Entender qué es MCP y sus implicaciones de seguridad.
-- Inspeccionar y configurar MCPs de terceros (STDIO y HTTP).
 - Integrar MCPs en herramientas como Gemini CLI y Windsurf.
 - Crear tu propio servidor MCP con FastMCP, incluyendo generación desde un OpenAPI y pruebas locales.
 
 ## Prerrequisitos
 
-- Herramientas a instalar:
-  - UV (gestor/runner de Python): sigue la guía oficial en https://docs.astral.sh/uv/getting-started/installation/#installation-methods
-  - Git: descarga en https://git-scm.com/download/win y verifica con `git --version`
-  - Windsurf Editor: descarga en https://windsurf.com/download
-  - Node.js: descarga LTS desde https://nodejs.org/ (marca “Add to PATH” en la instalación)
-  - Docker Desktop (opcional, para MCPs en contenedor): https://www.docker.com/products/docker-desktop — verifica con `docker --version`
+### Conocimientos previos
 
-- Pasos iniciales del proyecto:
-  1. Clona el repositorio y entra en la carpeta
-     ```bash
-     git clone https://github.com/SergiFuster/MCP-certificate.git
-     cd MCP-certificate
-     ```
-  2. Crea el entorno y sincroniza dependencias con UV
-     ```bash
-     uv venv
-     uv sync
-     ```
-  3. Abre la carpeta con Windsurf (`windsurf .`) y empieza el curso desde `Chapter1/`.
+- **Python básico**: familiaridad con pip, entornos virtuales y ejecución de scripts
+- **Git**: conocimientos básicos de clonado de repositorios y control de versiones
+- **JSON/REST APIs**: comprensión de APIs REST y formato JSON (para Chapter 3)
+- **Terminal/línea de comandos**: comodidad ejecutando comandos en terminal
+
+### Software requerido
+
+#### 1. UV (gestor/runner de Python)
+**Propósito**: gestión de dependencias y ejecución de módulos mcp de python.
+
+**Instalación**:
+Accede a https://docs.astral.sh/uv/getting-started/installation/#installation-methods e instala para tu sistema operativo.
+
+**Verificación**:
+```bash
+uv --version
+```
+
+#### 2. Git
+**Propósito**: clonar el repositorio.
+
+**Instalación**:
+- Descarga desde https://git-scm.com/download/win
+- Durante la instalación, acepta las opciones por defecto
+- Asegúrate de marcar "Git from the command line and also from 3rd-party software"
+
+**Verificación**:
+```bash
+git --version
+```
+
+#### 3. Windsurf Editor
+**Propósito**: editor con IA integrada para trabajar con MCPs en el entorno Cascade y seguir este curso guiado.
+
+**Instalación**:
+- Descarga desde https://windsurf.com/download
+- Instala siguiendo el asistente por defecto
+
+**Configuración inicial**:
+- Al abrir por primera vez, configura tu cuenta si es necesario
+- Instala las extensiones recomendadas para Python y Jupyter.
+
+#### 4. Node.js (versión LTS)
+**Propósito**: ejecutar herramientas MCP escritas en JavaScript, MCP Inspector, gemini-cli y Claude Desktop.
+
+**Instalación**:
+- Descarga la versión LTS desde https://nodejs.org/
+- **IMPORTANTE**: Durante la instalación, marca "Add to PATH" para poder usar `node` y `npm` desde terminal
+- Acepta instalar herramientas adicionales cuando se solicite
+
+**Verificación**:
+```bash
+node --version
+npm --version
+```
+
+**Configuración adicional** (recomendado):
+```bash
+# Actualizar npm a la última versión
+npm install -g npm@latest
+```
+
+#### 5. Docker Desktop (opcional)
+**Propósito**: ejecutar MCPs en contenedores para mayor aislamiento y seguridad.
+
+**Instalación**:
+- Descarga desde https://www.docker.com/products/docker-desktop
+- Ejecuta el instalador y reinicia el sistema si se solicita
+- Inicia Docker Desktop tras la instalación
+
+**Verificación**:
+```bash
+docker --version
+docker compose version
+```
+
+### Configuración del proyecto
+
+#### Paso 1: Clonar el repositorio
+```bash
+git clone https://github.com/SergiFuster/MCP-certificate.git
+cd MCP-certificate
+```
+
+#### Paso 2: Configurar entorno Python
+```bash
+# Crear entorno virtual con UV
+uv venv
+
+# Sincronizar e instalar todas las dependencias
+uv sync
+```
+
+#### Paso 3: Verificar instalación
+```bash
+# Verificar que FastMCP está disponible
+uv run fastmcp --help
+
+# Verificar que Jupyter está disponible para los notebooks
+uv run jupyter --version
+```
+
+#### Paso 4: Abrir el proyecto
+```bash
+# Abrir con Windsurf (si está en PATH)
+windsurf .
+
+# Alternativa: abrir Windsurf manualmente y seleccionar la carpeta del proyecto
+```
+
+### APIs y claves necesarias
+
+Para completar todos los ejercicios del curso necesitarás las siguientes claves API (puedes obtenerlas durante el curso):
+
+- **Brave Search API**: para el Chapter 2 (MCP de búsqueda web)
+  - Registrarse en: https://api.search.brave.com/
+  - Variable de entorno: `BRAVE_API_KEY`
+
+- **Context7 API** (opcional): para integración con Windsurf en Chapter 2
+  - Registrarse en: https://context7.com/
+  - Variable de entorno: `CONTEXT7_API_KEY`
+
+- **OpenAI/Anthropic/Google** (opcional): para TaskMaster AI en Chapter 2
+  - Configurable con múltiples proveedores
+
+### Resolución de problemas comunes
+
+**Error de permisos en Windows**:
+```bash
+# Ejecutar PowerShell como administrador si hay problemas de permisos
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+**UV no encontrado tras instalación**:
+- Reinicia la terminal
+- Verifica que esté en PATH: `echo $env:PATH` (PowerShell) o `echo %PATH%` (CMD)
+
+**Node.js no encontrado**:
+- Reinicia la terminal tras la instalación
+- Verifica que esté en PATH
+
+**Docker no inicia**:
+- Asegúrate de que la virtualización esté habilitada en BIOS
+- En Windows, habilita WSL2 si se solicita
 
 ## Índice
 
@@ -56,7 +182,6 @@ Contenido en `Chapter1/chapter_1.ipynb`.
   - Diferencias entre **MCP tipo STDIO** (se ejecutan como procesos locales con `command`/`args`/`env`) y **MCP tipo HTTP** (servidor accesible por red con SSE/headers).
 
 ---
-
 ## Casos de uso — `Chapter2/`
 
 Contenido en `Chapter2/chapter_2.ipynb`.
