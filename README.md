@@ -7,40 +7,37 @@ Repositorio de una clase guiada sobre Model Context Protocol (MCP). Incluye cuad
 - Integrar MCPs en herramientas como Gemini CLI y Windsurf.
 - Crear tu propio servidor MCP con FastMCP, incluyendo generación desde un OpenAPI y pruebas locales.
 
+## Prerrequisitos
+
+- Herramientas a instalar:
+  - UV (gestor/runner de Python): sigue la guía oficial en https://docs.astral.sh/uv/getting-started/installation/#installation-methods
+  - Git: descarga en https://git-scm.com/download/win y verifica con `git --version`
+  - Windsurf Editor: descarga en https://windsurf.com/download
+  - Node.js: descarga LTS desde https://nodejs.org/ (marca “Add to PATH” en la instalación)
+  - Docker Desktop (opcional, para MCPs en contenedor): https://www.docker.com/products/docker-desktop — verifica con `docker --version`
+
+- Pasos iniciales del proyecto:
+  1. Clona el repositorio y entra en la carpeta
+     ```bash
+     git clone https://github.com/SergiFuster/MCP-certificate.git
+     cd MCP-certificate
+     ```
+  2. Crea el entorno y sincroniza dependencias con UV
+     ```bash
+     uv venv
+     uv sync
+     ```
+  3. Abre la carpeta con Windsurf (`windsurf .`) y empieza el curso desde `Chapter1/`.
+
 ## Índice
 
-- **[Prerrequisitos — Chapter0/](#prerrequisitos--chapter0)**
+- **[Prerrequisitos](#prerrequisitos)**
 - **[Qué son los MCP — Chapter1/](#qué-son-los-mcp--chapter1)**
 - **[Casos de uso — Chapter2/](#casos-de-uso--chapter2)**
 - **[FastMCP: crea tu servidor MCP — Chapter3/](#fastmcp-crea-tu-servidor-mcp--chapter3)**
 - **[Cómo ejecutar los ejemplos](#cómo-ejecutar-los-ejemplos)**
 - **[Estructura del repositorio](#estructura-del-repositorio)**
 - **[Referencias](#referencias)**
-
----
-
-## Prerrequisitos — `Chapter0/`
-
-Contenido en `Chapter0/prerequisites.ipynb`.
-
-- **Herramientas a instalar:**
-  - UV (gestor/runner de Python): ver guía oficial.
-  - Git.
-  - Windsurf Editor.
-  - Node.js.
-  - Docker (para MCPs que se ejecutan en contenedor).
-- **Primeros pasos del proyecto:**
-  - Clona el repo y abre con Windsurf.
-  - Crea entorno virtual y sincroniza dependencias.
-
-Comandos recomendados (Linux/macOS/WSL):
-
-```bash
-git clone https://github.com/SergiFuster/MCP-certificate.git
-cd MCP-certificate
-uv venv
-uv sync
-```
 
 ---
 
@@ -143,8 +140,6 @@ Antes de empezar, asegúrate de haber hecho `uv sync` y de estar usando el entor
 ## Estructura del repositorio
 
 ```
-Chapter0/
-  prerequisites.ipynb
 Chapter1/
   chapter_1.ipynb
   src/
